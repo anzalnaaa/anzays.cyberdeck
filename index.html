@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>anzays.cyberdeck</title>
+  <link rel="icon" type="image/webp" href="Screenshot (375).png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Baloo+2:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffd6ef;
+  --lilac:#e6d6ff;
+  --lilac-dark:#c9a8f5;
+  --lilac-line:#a87fe0;
+  --plum:#ffffff;
+  --plum-2:#fdf3fb;
+  --pink:#e35fa8;
+  --pink-line:#e35fa8;
+  --lav-text:#8a5fc9;
+  --lav-soft:#7a4fb5;
+  --amber:#c9962a;
+  --key:#f3e9fc;
+  --key-line:#d9b8ff;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background-image: url(Screenshot\ \(375\).png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family:'Space Mono',monospace;
+  min-height:100vh;
+  padding:40px 16px;
+  overflow-x:hidden;
+}
+
+/* ---- sparkle decor ---- */
+.sparkle{position:fixed;pointer-events:none;color:purple;opacity:.5;font-size:18px;z-index:0;}
+
+/* ---- device chassis ---- */
+.device{
+  max-width:640px;
+  margin:0 auto;
+  background:linear-gradient(180deg,var(--lilac),var(--lilac-dark));
+  border-radius:34px;
+  padding:24px 24px 30px;
+  box-shadow:
+    0 30px 60px -24px rgba(120,70,180,.45),
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -3px 6px rgba(120,70,180,.25);
+  position:relative;
+  border:1px solid #a87fe055;
+}
+.antenna{
+  position:absolute; top:-40px; right:14%;
+  width:4px; height:42px;
+  background:var(--lilac-line);
+  border-radius:2px;
+}
+.antenna::after{
+  content:"";
+  position:absolute; top:-11px; left:-7px;
+  width:18px; height:18px; border-radius:50%;
+  background:var(--pink);
+  border:1.5px solid var(--pink-line);
+}
+.antenna::before{
+  content:"✧";
+  position:absolute; top:-9px; left:-5.5px;
+  font-size:13px; color:#fff;
+  z-index:2;
+}
+
+.device-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 6px 14px;
+  font-family:'Space Mono',monospace;
+}
+.device-top .label{
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--lilac-line);
+}
+.device-top .leds{display:flex;gap:8px;}
+.led{width:9px;height:9px;border-radius:50%;}
+.led.pink{background:var(--pink);box-shadow:0 0 6px #ff9ad699;}
+.led.lav{background:var(--lav-text);box-shadow:0 0 6px #c9a8ff99;}
+.led.amber{background:var(--amber);box-shadow:0 0 6px #ffe28a99;}
+
+/* screen */
+.crt{
+  background:linear-gradient(180deg,var(--plum),var(--plum-2));
+  border:2px solid var(--lilac-line);
+  border-radius:14px;
+  box-shadow:0 0 0 6px #ff9ad633, inset 0 0 30px #e6cdf055;
+  position:relative;
+  overflow:hidden;
+}
+.crt::before{
+  content:"";
+  position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.15) 0px, rgba(0,0,0,.15) 1px, transparent 1px, transparent 3px);
+  z-index:5;
+}
+@keyframes flicker{0%,100%{opacity:1;}92%{opacity:1;}93%{opacity:.95;}94%{opacity:1;}}
+.crt-inner{animation:flicker 6s infinite;}
+
+.titlebar{
+  display:flex; align-items:center; gap:6px;
+  padding:9px 14px;
+  border-bottom:1px solid #eecdf0;
+  font-size:11px; color:var(--lav-soft); letter-spacing:1px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#d9b8ff;}
+
+.screen{padding:20px 20px 26px;}
+
+/* boot */
+#boot{white-space:pre-wrap;font-size:12.5px;line-height:1.7;color:#b78fd9;min-height:160px;}
+#boot .ok{color:var(--pink);}
+.hidden{display:none;}
+
+h1.hero{
+  font-family:'VT323',monospace;
+  font-size:44px; line-height:1;
+  margin:0 0 4px;
+  color:var(--pink);
+  text-shadow:0 0 10px #ff9ad655;
+}
+.hero-sub{color:var(--lav-text);font-size:11.5px;margin-bottom:18px;}
+.hero-sub::before{content:"// ";}
+
+nav.tabs{display:flex;gap:6px;margin:16px 0 16px;flex-wrap:wrap;}
+nav.tabs button{
+  background:#f7ecfb;border:1px solid #e6cdf0;
+  color:var(--lav-soft);font-family:'Baloo 2',cursive;font-size:12px;
+  padding:6px 14px;cursor:pointer;border-radius:14px;
+}
+nav.tabs button.active{color:#fff;background:var(--pink);border-color:var(--pink-line);}
+
+section.pane{display:none;}
+section.pane.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+p, li{font-size:12.5px;line-height:1.7;color:#7a5a94;}
+.section-label{font-family:'Baloo 2',cursive;color:var(--pink);font-size:16px;margin:0 0 10px;}
+.section-label::before{content:"✿ ";}
+
+.card{
+  background:#fdf6ff;
+  border:1px solid #eecdf0;
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.card h3{margin:0 0 6px;color:var(--pink);font-family:'Baloo 2',cursive;font-size:16px;}
+.tag{display:inline-block;font-size:10px;color:var(--amber);border:1px solid var(--amber);border-radius:10px;padding:1px 8px;margin:2px 4px 0 0;}
+.stack{color:var(--lav-text);font-size:10.5px;margin-top:8px;}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.skill{border:1px solid #eecdf0;border-radius:10px;padding:8px 10px;font-size:11px;color:var(--lav-soft);background:#fdf6ff;}
+.skill span{color:var(--pink);}
+
+/* terminal command box */
+.terminal-box{margin-top:20px;border:1px solid #eecdf0;border-radius:10px;background:#fdf6ff;padding:12px 14px;font-size:12px;}
+#log{min-height:44px;max-height:180px;overflow-y:auto;margin-bottom:8px;}
+#log div{margin-bottom:4px;color:#7a5a94;}
+#log .cmd{color:var(--amber);}
+.input-row{display:flex;align-items:center;gap:6px;}
+.input-row .p{color:var(--pink);}
+#cmdInput{flex:1;background:none;border:none;outline:none;color:var(--lav-soft);font-family:'Space Mono',monospace;font-size:12px;}
+.hint{color:#b78fd9;font-size:10px;margin-top:8px;}
+
+footer{margin-top:20px;color:#b78fd9;font-size:10px;border-top:1px solid #eecdf0;padding-top:10px;}
+
+/* device bottom controls */
+.device-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 10px 4px;
+}
+.charm{
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  font-size:13px;
+}
+.charm.heart{background:var(--pink);border:1.5px solid var(--pink-line);color:#fff;}
+.charm.star{background:var(--amber);border:1.5px solid #e0b84a;color:#8a6a1a;}
+.charm.moon{background:var(--lav-text);border:1.5px solid var(--lilac-line);color:#fff;}
+.keycap{
+  display:flex;gap:6px;
+}
+.keycap span{
+  width:18px;height:12px;background:#d9c2f7;border:1px solid var(--lilac-line);border-radius:4px;
+}
+
+@media(max-width:600px){
+  h1.hero{font-size:34px;}
+  .device{padding:16px 14px 20px;border-radius:22px;}
+  .antenna{right:20px;}
+}
+</style>
+</head>
+<body>
+
+<span class="sparkle" style="top:8%;left:6%;">✧</span>
+<span class="sparkle" style="top:14%;right:8%;">✿</span>
+<span class="sparkle" style="bottom:10%;left:10%;">★</span>
+<span class="sparkle" style="bottom:16%;right:6%;">✧</span>
+
+<div class="device">
+  <div class="antenna"></div>
+  <div class="device-top">
+    <span class="label">Anzalna // cyberdeck </span>
+    <div class="leds"><span class="led pink"></span><span class="led lav"></span><span class="led amber"></span></div>
+  </div>
+
+  <div class="crt">
+    <div class="crt-inner">
+      <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; anz@cyberdeck : ~</div>
+      <div class="screen">
+
+        <div id="boot"></div>
+
+        <div id="main" class="hidden">
+          <div style="color:#b78fd9;font-size:11px;margin-bottom:2px;">anz@cyberdeck ~ % whoami</div>
+          <h1 class="hero">ANZ_</h1>
+          <div class="hero-sub">software engineering student — web &amp; AI dev</div>
+
+          <nav class="tabs">
+            <button class="tab-btn active" data-tab="about">about</button>
+            <button class="tab-btn" data-tab="work">work</button>
+            <button class="tab-btn" data-tab="skills">skills</button>
+            <button class="tab-btn" data-tab="contact">contact</button>
+          </nav>
+
+          <section class="pane active" id="about">
+            <div class="section-label">about.txt</div>
+            <p>Software Engineering student at the University of Sindh, Jamshoro. Currently interning in web development. Half of my brain is building cute websites — the other half is doing graphic design, and stitching. This deck runs both.</p>
+          </section>
+
+          <section class="pane" id="work">
+            <div class="section-label">projects/</div>
+            
+            <div class="card">
+              <h3>Serenezy</h3>
+              <p>A mental wellness web app — mood tracker with an SVG blob companion, a gratitude journal, a guided breathing page. Auth-aware routing on Firebase.</p>
+              <span class="tag">full-stack</span><span class="tag">firebase</span>
+              <div class="stack">HTML · CSS · JS · Firebase · Netlify</div>
+            </div>
+            <div class="card">
+              <h3>Personal Portfolio</h3>
+              <p>10 webs challenge — a portfolio website with a cute interface, showing my work , skills and contact.</p>
+              <span class="tag">y2k coded site</span>
+              <div class="stack">HTML · CSS . JS</div>
+            </div>
+            <div class="card">
+              <h3>2kSITORY </h3>
+              <p>A repository of 2000s cartoons + games with y2k coded interface, site for 10 webs challenge.</p>
+              <span class="tag">y2k coded</span><span class="tag"></span>
+              <div class="stack">HTML · CSS · JS · localStorage</div>
+            </div>
+            <div class="card">
+              <h3>Basera بسیرا</h3>
+              <p>Multi-page Pakistani restaurant site for a Tehwave internship deliverable. Glassmorphism cards, red/gold/green palette, cart logic entirely client-side.</p>
+              <span class="tag">frontend</span><span class="tag">internship</span>
+              <div class="stack">HTML · CSS · JS · localStorage</div>
+            </div>
+          </section>
+
+          <section class="pane" id="skills">
+            <div class="section-label">skills.json</div>
+            <div class="skills-grid">
+              <div class="skill"><span>lang</span> HTML/CSS/JS</div>
+              <div class="skill"><span>lang</span> Python</div>
+              <div class="skill"><span>lang</span> C++</div>
+              <div class="skill"><span>db</span> SQL/Oracle</div>
+              <div class="skill"><span>svc</span> Firebase</div>
+              <div class="skill"><span>tool</span> Git</div>
+              <div class="skill"><span>craft</span> Photography</div>
+              <div class="skill"><span>craft</span> Graphic Design</div>
+            </div>
+          </section>
+
+          <section class="pane" id="contact">
+            <div class="section-label">contact.sh</div>
+            <div class="card">
+              <div class="stack">email: anzalna20041@gmail.com</div>
+              <div class="stack">github: github.com/anzalnaa</div>
+              <div class="stack">linkedin: linkedin.com/in/anzalna/hussain/</div>
+            </div>
+          </section>
+
+          <div class="terminal-box">
+            <div id="log"></div>
+            <div class="input-row">
+              <span class="p">&gt;</span>
+              <input id="cmdInput" type="text" autocomplete="off" placeholder="type 'help'" />
+            </div>
+            <div class="hint">try: help · about · projects · skills · contact · clear</div>
+          </div>
+
+          <footer>© <span id="year"></span> anz — coded with a little sparkle.</footer>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="device-bottom">
+    <div class="charm heart">♥</div>
+    <div class="keycap"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="charm star">★</div>
+    <div class="charm moon">☾</div>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const bootLines = [
+  "INITIALIZING CYBERDECK OS v2.1...",
+  "loading kernel modules ......... [OK]",
+  "mounting /home/anz ............. [OK]",
+  "checking creative subsystems ... [OK]",
+  "checking dev subsystems ........ [OK]",
+  "establishing uplink ............ [OK]",
+  "",
+  "welcome back, anz. ✿"
+];
+const bootEl = document.getElementById('boot');
+let li = 0, ci = 0;
+function typeBoot(){
+  if(li >= bootLines.length){
+    setTimeout(()=>{
+      bootEl.classList.add('hidden');
+      document.getElementById('main').classList.remove('hidden');
+    }, 400);
+    return;
+  }
+  const line = bootLines[li];
+  if(ci === 0) bootEl.innerHTML += "\n";
+  if(ci <= line.length){
+    let shown = line.slice(0, ci);
+    if(shown.includes("[OK]")) shown = shown.replace("[OK]", '<span class="ok">[OK]</span>');
+    const lines = bootEl.innerHTML.split("\n");
+    lines[lines.length-1] = shown;
+    bootEl.innerHTML = lines.join("\n");
+    ci++;
+    setTimeout(typeBoot, line === "" ? 0 : 12);
+  } else {
+    li++; ci = 0;
+    setTimeout(typeBoot, 80);
+  }
+}
+bootEl.innerHTML = "";
+setTimeout(typeBoot, 300);
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+const log = document.getElementById('log');
+const input = document.getElementById('cmdInput');
+function printLog(text, isCmd){
+  const div = document.createElement('div');
+  if(isCmd){ div.innerHTML = '<span class="cmd">&gt; ' + text + '</span>'; }
+  else { div.textContent = text; }
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+function showTab(name){
+  const btn = document.querySelector('.tab-btn[data-tab="'+name+'"]');
+  if(btn) btn.click();
+}
+function runCommand(raw){
+  const cmd = raw.trim().toLowerCase();
+  printLog(raw, true);
+  switch(cmd){
+    case 'help': printLog("commands: help, about, projects, skills, contact, clear"); break;
+    case 'about': showTab('about'); printLog("→ opened about.txt"); break;
+    case 'projects': case 'work': case 'ls': showTab('work'); printLog("→ opened projects/"); break;
+    case 'skills': showTab('skills'); printLog("→ opened skills.json"); break;
+    case 'contact': showTab('contact'); printLog("→ opened contact.sh"); break;
+    case 'clear': log.innerHTML = ''; break;
+    case 'whoami': printLog("anz — software engineering student, web & AI dev"); break;
+    case '': break;
+    default: printLog("command not found: " + cmd + " — type 'help'");
+  }
+}
+input.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter'){ runCommand(input.value); input.value = ''; }
+});
+</script>
+
+</body>
+</html>
